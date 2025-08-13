@@ -1,0 +1,37 @@
+# Versão do Docker Compose
+version: '3.8'
+
+# Definição dos serviços
+services:
+  # Serviço do banco de dados PostgreSQL
+  postgres-db:
+    image: postgres
+    # A propriedade correta é container_name (com underscore)
+    container_name: postgres-db
+    restart: always
+    environment:
+      POSTGRES_DB: sistemapedido
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Serviço do pgAdmin4
+  pgadmin:
+    image: dpage/pgadmin4
+    # A propriedade correta é container_name (com underscore)
+    container_name: pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: user@domain.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres-db
+
+# Definição dos volumes
+volumes:
+  pgdata:
